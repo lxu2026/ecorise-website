@@ -3,12 +3,12 @@ import { SummerCampPage } from "@/components/summer-camp/SummerCampPage";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Summer Camp | EcoRise",
+  title: "Sustainability Camp 2026 | EcoRise",
   description:
-    "Explore EcoRise's five-week summer sustainability camp for grades K–8, with hands-on workshops and guest speakers.",
+    "Our camp brought students together to explore environmental issues, learn from sustainability professionals, and understand how everyday choices impact the environment.",
 };
 
-export default function SummerCampRoutePage() {
+export default function SustainabilityCamp2026RoutePage() {
   return (
     <>
       <Navbar />

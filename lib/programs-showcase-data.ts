@@ -10,20 +10,20 @@ export type ProgramShowcaseCard = {
 
 export const programShowcaseCards: ProgramShowcaseCard[] = [
   {
-    title: "Summer Camp",
-    href: "/summer-camp",
+    title: "Sustainability Camp",
+    href: "/sustainability-camp",
     image: sitePhotoUsage.programCards.summerCamp,
     objectPosition: "62% 42%",
     hoverDescription:
-      "Five weeks of hands-on sustainability workshops, field activities, and guest speakers for grades K–8. Students explore local ecosystems, build environmental leadership skills, and cap the journey at the Green Dream Showcase.",
+      "A FREE, five-week program for students in grades 4–8. Through lessons, activities, and guest speakers, students explore environmental issues, learn about sustainability, and develop their own ideas for a more sustainable community.",
   },
   {
-    title: "Green Dream",
+    title: "Green Dream Challenge",
     href: "/green-dream-challenge",
     image: sitePhotoUsage.programCards.greenDream,
     objectPosition: "center 35%",
     hoverDescription:
-      "Students pitch bold environmental ideas, receive expert feedback, and compete for resources to turn advocacy and innovation projects into real community impact. Compete solo or in teams of up to three.",
+      "Students present their ideas for solving environmental problems to a panel of professional judges. They receive feedback on their projects and compete for funding to bring their ideas to life. Students can participate individually or in teams of up to three.",
   },
   {
     title: "Office Hours",
@@ -31,15 +31,15 @@ export const programShowcaseCards: ProgramShowcaseCard[] = [
     image: sitePhotoUsage.programCards.officeHours,
     objectPosition: "center 40%",
     hoverDescription:
-      "Drop in for personalized mentorship on your sustainability project. Check our live schedule for drop-in sessions at local libraries—spots are first-come, first-served.",
+      "Working on a sustainability project? Stop by our office hours at local libraries to get help with your ideas, ask questions, and work through challenges. Check our schedule for upcoming dates. Spots are available on a first-come, first-served basis.",
   },
 ];
 
 export const missionFullText =
-  "EcoRise is founded on the belief that every student deserves access to sustainability education that brings their ideas—and their passion for the planet—to life. Through hands-on learning, creative projects, and community partnerships, we help K–12 students build critical thinking, problem-solving, and leadership skills that last a lifetime. The next generation of environmental leaders is ready to make an impact—we give them the platform to do it.";
+  "At EcoRise, we believe students should have the opportunity to do more than learn about environmental issues. They should have the resources and support to address them. Through sustainability education, student projects, and community partnerships, we help K–12 students develop the knowledge, skills, and confidence to address environmental issues in their schools and communities.";
 
 export const missionShortText =
-  "We empower K–12 students through hands-on sustainability education, creative innovation, and community partnerships.";
+  "EcoRise provides K–12 students with sustainability education, project support, and community partnerships.";
 
 export { missionCarouselPhotos } from "@/lib/site-photos";
 export type { MissionCarouselPhoto } from "@/lib/site-photos";

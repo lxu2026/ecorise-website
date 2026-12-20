@@ -1,5 +1,9 @@
-const missionText =
-  "EcoRise is a student-led 501(c)(3) nonprofit based in Naperville, Illinois, founded in April 2026 to transform students' passion for protecting the planet into meaningful action. We believe environmental education should go beyond lectures and worksheets by providing hands-on experiences that build knowledge, confidence, and leadership. Through our Summer Camp, Green Dream Challenge, workshops, and service projects, we empower K–12 students to learn by doing, develop innovative environmental solutions, and create lasting impact in their communities—because the next generation of environmental leaders is already here; they just need the opportunity to rise.";
+const missionParagraphs = [
+  "EcoRise is a student-led 501(c)(3) nonprofit dedicated to expanding environmental education and empowering students to become active participants in solving environmental challenges.",
+  "Founded in Naperville, Illinois, in April 2026, EcoRise brings together students, educators, environmental professionals, and community organizations to create opportunities for environmental learning and innovation.",
+  "Through Sustainability Camp, the Green Dream Challenge, and community events, we encourage students to think critically about environmental issues, develop original solutions, and explore how they can make a difference in their communities.",
+  "We believe students should have a voice in shaping the future of environmental sustainability, and we're building an organization that gives them the knowledge, resources, and platform to do so.",
+];
 
 export function AboutMissionSection() {
   return (
@@ -33,9 +37,11 @@ export function AboutMissionSection() {
 
         <div className="mt-10 sm:mt-12">
           <div className="rounded-2xl bg-white px-6 py-7 shadow-[0_8px_40px_rgba(27,67,50,0.1)] sm:px-8 sm:py-8">
-            <p className="text-pretty text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">
-              {missionText}
-            </p>
+            <div className="space-y-4 text-pretty text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">
+              {missionParagraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
           </div>
         </div>
       </div>

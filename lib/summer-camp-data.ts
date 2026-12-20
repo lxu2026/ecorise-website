@@ -31,25 +31,24 @@ export type CampWeek = {
 };
 
 export const campHero = {
-  eyebrow: "Summer 2026",
-  titleMain: "EcoRise",
-  titleAccent: "Camp",
+  titleMain: "Sustainability Camp",
+  titleAccent: "2026",
   description:
-    "Our five-part sustainability journey takes students from environmental discovery to community-ready projects through hands-on workshops, field activities, and expert mentorship.",
+    "Our camp brought students together to explore environmental issues, learn from sustainability professionals, and understand how everyday choices impact the environment. Through interactive lessons and group activities, students explored ways to make their communities more sustainable.",
   registerUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSfb8ECoXsXSvHCHpQqemmrbpkM1YUd8-4ovnQjgA5_v8HLELQ/viewform?usp=header",
   registerLabel: "Join 2027 Waitlist",
   stats: [
     { value: "5", label: "Camp Weeks" },
     { value: "8", label: "Guest Speakers" },
-    { value: "100+", label: "Students Taught" },
+    { value: "110+", label: "Students Taught" },
   ],
 };
 
 export const campHeroPhotos = [
   {
     src: sitePhotoUsage.summerCampHeroCollage[0],
-    alt: "EcoRise summer camp students and mentors gathered around a workshop table",
+    alt: "EcoRise Sustainability Camp students and mentors gathered around a workshop table",
     ...threePhotoHeroCollageFrames[0],
     objectPosition: "29% 40%",
   },
@@ -70,7 +69,7 @@ export const campHeroPhotos = [
 export const campIntro = {
   title: "2026 Sustainability Camp",
   description:
-    "Each camp session builds on the previous one, creating a comprehensive environmental leadership journey that takes K–8th grade students from exploring local ecosystems to presenting at the Green Dream Showcase.",
+    "Each camp session builds on the previous one, taking K–8th grade students from exploring local ecosystems to presenting at the Green Dream Showcase.",
 };
 
 export const campWeeks: CampWeek[] = [
@@ -82,7 +81,7 @@ export const campWeeks: CampWeek[] = [
     date: "June 13, 2026",
     location: "95th Street Library, Naperville",
     summary:
-      "In Session 1, students kicked off EcoRise Summer Camp by learning what sustainability means and how everyday choices shape our carbon footprint. After exploring emissions, energy use, and personal impact with camp instructors, students built simple action plans to live more sustainably at home and school.",
+      "In Session 1, students kicked off EcoRise Sustainability Camp by learning what sustainability means and how everyday choices shape our carbon footprint. After exploring emissions, energy use, and personal impact with camp instructors, students built simple action plans to live more sustainably at home and school.",
     speakerLabel: "Guest Speaker",
     guestSpeakers: [
       {
@@ -145,8 +144,9 @@ export const campWeeks: CampWeek[] = [
         alt: "Students holding Compost Is Cool posters",
       },
       {
-        src: "/images/summer-camp/week-2/week-2-save-the-planet.jpg",
-        alt: "Student holding a Save the Planet poster at camp",
+        src: "/images/summer-camp/week-2/recycle-poster.jpg",
+        alt: "Camp student holding up a recycling poster during a classroom activity",
+        objectPosition: "center 42%",
       },
       {
         src: "/images/summer-camp/week-2/workshop-3.jpg",
@@ -168,7 +168,7 @@ export const campWeeks: CampWeek[] = [
     date: "June 27, 2026",
     location: "95th Street Library, Naperville",
     summary:
-      "In Session 3, students learned the reduce, reuse, and recycle hierarchy through hands-on sorting activities and creative upcycling projects. After decorating reusable tote bags and designing zero-waste solutions with camp instructors, students planned ways to share what they learned back at school.",
+      "In Session 3, students learned the reduce, reuse, and recycle hierarchy through sorting activities and creative upcycling projects. After decorating reusable tote bags and designing zero-waste solutions with camp instructors, students planned ways to share what they learned back at school.",
     speakerLabel: "Guest Speaker",
     guestSpeakers: [
       {
@@ -191,7 +191,7 @@ export const campWeeks: CampWeek[] = [
       },
       {
         src: "/images/summer-camp/week-3/gallery-group.jpg",
-        alt: "EcoRise summer camp students gathered during Session 3",
+        alt: "EcoRise Sustainability Camp students gathered during Session 3",
         objectPosition: "center center",
       },
       {
@@ -214,7 +214,7 @@ export const campWeeks: CampWeek[] = [
     date: "July 10, 2026",
     location: "95th Street Library, Naperville",
     summary:
-      "In Session 4, students dived into the Green Dream competition by identifying real-world sustainability challenges right here in Naperville. Working in a hands-on workshop environment with camp instructors, students brainstormed impactful ideas and began developing practical solutions for their community-focused projects. By the end of the session, students gained the foundational skills needed to research, structure, and pitch their unique sustainability goals.",
+      "In Session 4, students dived into the Green Dream competition by identifying real-world sustainability challenges right here in Naperville. Working in a workshop environment with camp instructors, students brainstormed impactful ideas and began developing practical solutions for their community-focused projects. By the end of the session, students gained the foundational skills needed to research, structure, and pitch their unique sustainability goals.",
     speakerLabel: "Guest Speaker",
     guestSpeakers: [
       {

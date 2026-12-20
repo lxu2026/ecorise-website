@@ -23,7 +23,7 @@ export function Mission() {
             </p>
 
             <p className="mt-5 text-lg font-semibold text-[#1b4332] sm:mt-6 sm:text-xl">
-              Let&apos;s turn passion into planet-positive action.
+              The next generation doesn't have to wait to make a difference.
             </p>
           </AnimateOnScroll>
         </div>

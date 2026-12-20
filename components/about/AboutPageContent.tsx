@@ -1,5 +1,8 @@
+import { AboutFundingRaised } from "@/components/about/AboutFundingRaised";
 import { AboutMissionSection } from "@/components/about/AboutMissionSection";
-import { CommunityPreview } from "@/components/about/CommunityPreview";
+import { AboutSchoolsServed } from "@/components/about/AboutSchoolsServed";
+import { AboutStudentsTaught } from "@/components/about/AboutStudentsTaught";
+import { AboutTeamGallery } from "@/components/about/AboutTeamGallery";
 import { ImpactAtAGlance } from "@/components/ImpactAtAGlance";
 import { Team } from "@/components/Team";
 import { sitePhotoUsage } from "@/lib/site-photos";
@@ -8,7 +11,7 @@ import Image from "next/image";
 export function AboutPageContent() {
   return (
     <>
-      <section className="relative min-h-[85vh] overflow-hidden">
+      <section className="relative min-h-svh overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src={sitePhotoUsage.aboutHero}
@@ -23,7 +26,7 @@ export function AboutPageContent() {
 
         <div className="absolute -bottom-1 left-0 right-0 z-10">
           <svg
-            className="w-full fill-white"
+            className="w-full fill-[#fafaf8]"
             viewBox="0 0 1440 150"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -32,7 +35,7 @@ export function AboutPageContent() {
           </svg>
         </div>
 
-        <div className="relative z-20 mx-auto flex min-h-[85vh] max-w-4xl flex-col items-center justify-center px-6 pb-32 pt-28 text-center lg:px-8 lg:pt-32">
+        <div className="relative z-20 mx-auto flex min-h-svh max-w-4xl flex-col items-center justify-center px-6 pb-32 pt-28 text-center lg:px-8 lg:pt-32">
           <div className="mb-6 inline-flex items-center rounded-full bg-white/10 px-4 py-2 backdrop-blur-sm">
             <span className="text-sm font-medium text-white">
               501(c)(3) Non-Profit Organization
@@ -43,8 +46,8 @@ export function AboutPageContent() {
             <span className="text-[#f2c029]">EcoRise</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white sm:text-xl">
-            Inspiring youth to build a sustainable tomorrow through hands-on
-            education, youth-led innovation, and community partnerships.
+            EcoRise provides environmental education for K–12 students
+            through camps, competitions, and community partnerships.
           </p>
         </div>
       </section>
@@ -53,9 +56,15 @@ export function AboutPageContent() {
 
       <ImpactAtAGlance />
 
-      <CommunityPreview />
+      <AboutStudentsTaught />
+
+      <AboutSchoolsServed />
+
+      <AboutFundingRaised />
 
       <Team />
+
+      <AboutTeamGallery />
     </>
   );
 }

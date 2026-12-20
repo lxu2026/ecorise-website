@@ -32,7 +32,7 @@ export function GreenDreamHeroCarousel() {
 
   return (
     <div
-      className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.75rem] bg-[#4a7c44] shadow-[0_20px_50px_rgba(49,86,48,0.22)] sm:rounded-[2rem]"
+      className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.75rem] bg-[#4a7c44] shadow-[0_20px_50px_rgba(49,86,48,0.22)] max-lg:aspect-auto max-lg:h-[min(26rem,calc((100vw-3rem)*0.75))] sm:rounded-[2rem]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"

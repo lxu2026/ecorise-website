@@ -26,11 +26,24 @@ export const sitePhotoUsage = {
   },
   greenDreamChallengeHero: [
     "/images/green-dream/hero-carousel-1.jpg",
-    "/images/green-dream/hero-carousel-2.jpg",
+    "/images/green-dream/hero-carousel-awards-banner.jpg",
     "/images/green-dream/hero-carousel-3.jpg",
   ],
   greenDreamChallengeHeroBg: "/images/green-dream/hero-bg.jpg",
   greenDreamChallengeAbout: "/images/green-dream/about-awards-upright.jpg",
+  greenDreamAboutHero: "/images/green-dream/about/presentation.jpg",
+  greenDreamAboutSteps: [
+    "/images/green-dream/about/identify-problem.jpg",
+    "/images/green-dream/about/develop-solution.jpg",
+    "/images/green-dream/about/present-project.jpg",
+  ],
+  greenDreamAboutShowcase: "/images/green-dream/about/judging.jpg",
+  greenDreamAboutPast: "/images/green-dream/about/buzbomb-presentation.jpg",
+  greenDream2027Hero: "/images/green-dream/2027/presentation.jpg",
+  greenDream2027Advocacy: "/images/green-dream/2027/advocacy-presentation.jpg",
+  greenDream2027Innovation: "/images/green-dream/2027/innovation-prototype.jpg",
+  greenDream2027Judges: "/images/green-dream/2027/judges-panel.jpg",
+  greenDream2027Awards: "/images/green-dream/2027/awards-ceremony.jpg",
   greenDreamChallengeWinners: {
     firstPurely: "/images/green-dream/winners/1st-purely.jpg",
     secondAquaFilter: "/images/green-dream/winners/2nd-aqua-filter.jpg",
@@ -77,7 +90,18 @@ export const sitePhotoUsage = {
     "/images/green-dream/highlights/highlight-16-thumbs-up.jpg",
   ],
   aboutHero: "/images/about/thanks-for-coming-hero.jpg",
-  aboutInTheNews: [
+  aboutTeamGallery: {
+    featured: "/images/about/team/group-tote-bags.jpg",
+    gallery: [
+      "/images/about/team/session-group-photo.jpg",
+      "/images/about/team/outdoor-team.jpg",
+      "/images/about/team/team-activity.jpg",
+      "/images/about/team/instructor-with-students.jpg",
+      "/images/about/team/students-tote-bag.jpg",
+      "/images/about/team/save-the-planet.jpg",
+    ],
+  },
+  eventsInTheNews: [
     "/images/about/95th-street-library.jpg",
     "/images/about/daily-herald-sign.jpg",
     "/images/about/white-eagle-elementary.jpg",
@@ -88,6 +112,8 @@ export const sitePhotoUsage = {
     "/images/about/mission-shanti/booth-demo.jpg",
     "/images/about/mission-shanti/booth-conversation.jpg",
     "/images/about/mission-shanti/youth-conversation.jpg",
+    "/images/about/mission-shanti/booth-visitors.jpg",
+    "/images/about/mission-shanti/booth-flyer.jpg",
   ],
   aboutFinanceSummit: [
     "/images/about/finance-summit/summit-room-v2.jpg",
@@ -99,8 +125,30 @@ export const sitePhotoUsage = {
     "/images/about/nveco/presenters.jpg",
     "/images/about/nveco/taboo-game.jpg",
     "/images/about/nveco/green-dream.jpg",
+    "/images/about/nveco/presenter-close.jpg",
+    "/images/about/nveco/green-dream-presenter.jpg",
+  ],
+  eventsWaubonsie: [
+    "/images/events/waubonsie/opening-slide.jpg",
+    "/images/events/waubonsie/who-we-are.jpg",
+    "/images/events/waubonsie/thanks-for-having-us.jpg",
   ],
   officeHoursHero: "/images/office-hours/tote-decorating-hero.jpg",
+  summerCampAbout: "/images/summer-camp/about/workshop-hands-raised.jpg",
+  summerCampAboutDetails: "/images/summer-camp/about/workshop-raised-hands.jpg",
+  summerCampAboutWeeklyTopics: [
+    "/images/summer-camp/about/tote-protect.jpg",
+    "/images/summer-camp/about/table-activity.jpg",
+  ],
+  summerCampAboutPastCamp: "/images/summer-camp/about/group-photo-2026.jpg",
+  summerCampAboutClosing: "/images/summer-camp/about/camp-break.jpg",
+  summerCamp2027Hero: "/images/summer-camp/2027/table-workshop.jpg",
+  summerCamp2027Expectations: [
+    "/images/summer-camp/2027/notebook-activity.jpg",
+    "/images/summer-camp/2027/guest-speaker.jpg",
+    "/images/summer-camp/2027/table-collaboration.jpg",
+  ],
+  summerCamp2027GreenDream: "/images/summer-camp/2027/green-dream-presentation.jpg",
   summerCampHeroCollage: [
     "/images/summer-camp/hero/group-at-table.jpg",
     "/images/summer-camp/hero/table-session.jpg",
@@ -121,7 +169,7 @@ export const sitePhotoUsage = {
       hero: "/images/summer-camp/week-2/hero-microphone.jpg",
       gallery: [
         "/images/summer-camp/week-2/workshop-1.jpg",
-        "/images/summer-camp/week-2/week-2-save-the-planet.jpg",
+        "/images/summer-camp/week-2/recycle-poster.jpg",
         "/images/summer-camp/week-2/workshop-3.jpg",
         "/images/summer-camp/week-2/workshop-4.jpg",
       ],
@@ -230,5 +278,6 @@ export const unassignedPhotos = [
   "/images/summer-camp/week-3/workshop-1.jpg",
   "/images/summer-camp/week-3/workshop-2.jpg",
   "/images/summer-camp/week-1/workshop-3.jpg",
+  "/images/summer-camp/2027/classroom-session.jpg",
   "/images/ecorise-post-sample.jpg",
 ] as const;

@@ -1,8 +1,5 @@
 import { Logo } from "@/components/ui/Logo";
-import {
-  footerQuickLinks,
-  footerSocialLinks,
-} from "@/lib/homepage-data";
+import { footerSocialLinks } from "@/lib/homepage-data";
 import Link from "next/link";
 
 function InstagramIcon() {
@@ -41,29 +38,49 @@ function LinkedInIcon() {
   );
 }
 
+function TikTokIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="h-5 w-5 fill-current"
+    >
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.3a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52V6.79a4.85 4.85 0 0 1-1-.1z" />
+    </svg>
+  );
+}
+
 const footerSocialIcons = {
   instagram: InstagramIcon,
   linkedin: LinkedInIcon,
   discord: DiscordIcon,
+  tiktok: TikTokIcon,
 } as const;
+
+const exploreLinks = [
+  { label: "Sustainability Camp", href: "/sustainability-camp" },
+  { label: "Green Dream Challenge", href: "/green-dream-challenge" },
+  { label: "Events", href: "/events" },
+  { label: "About Us", href: "/about" },
+] as const;
 
 export function Footer() {
   return (
     <footer className="bg-[#1b4332] text-white">
-      <div className="mx-auto max-w-7xl px-6 py-14 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8 lg:py-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
           <div>
             <Logo variant="footer" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">
-              Inspiring youth to build a sustainable tomorrow through hands-on
-              environmental education.
+              A student-led nonprofit expanding environmental education and
+              empowering students to take action in their communities.
             </p>
           </div>
 
-          <div className="lg:text-center">
-            <h3 className="text-base font-semibold text-white">Quick Links</h3>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 lg:mx-auto lg:w-fit">
-              {footerQuickLinks.map((link) => (
+          <div className="text-center">
+            <h2 className="text-base font-semibold text-white">Explore</h2>
+            <ul className="mx-auto mt-4 grid max-w-md grid-cols-2 gap-x-8 gap-y-3">
+              {exploreLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -76,32 +93,36 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="sm:col-span-2 lg:col-span-1 lg:text-right">
-            <h3 className="text-base font-semibold text-white">Connect</h3>
+          <div className="sm:col-span-2 lg:col-span-1 lg:justify-self-end lg:text-right">
+            <h2 className="text-base font-semibold text-white">Connect</h2>
             <div className="mt-4 flex gap-4 lg:justify-end">
               {footerSocialLinks.map((link) => {
                 const Icon = footerSocialIcons[link.icon];
                 return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={link.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-                >
-                  <Icon />
-                </a>
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                  >
+                    <Icon />
+                  </a>
                 );
               })}
             </div>
+            <a
+              href="mailto:ecorisenfp@gmail.com"
+              className="mt-4 inline-block text-sm text-white/75 transition-colors hover:text-white"
+            >
+              ecorisenfp@gmail.com
+            </a>
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-8 text-center">
-          <p className="text-sm text-white/60">
-            © {new Date().getFullYear()} EcoRise. All rights reserved.
-          </p>
+        <div className="mt-6 border-t border-white/10 pt-4 text-center">
+          <p className="text-sm text-white/60">© 2026 EcoRise. All rights reserved.</p>
         </div>
       </div>
     </footer>

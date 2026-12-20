@@ -32,7 +32,7 @@ export const metadata = {
   alternates: {
     canonical: "/",
   },
-  title: "EcoRise | Empowering Environmental Leaders",
+  title: "EcoRise | Sustainability Education for Students",
   description:
     "EcoRise inspires K–12 students through sustainability education, creative innovation, and community action.",
 };

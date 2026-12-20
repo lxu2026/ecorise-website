@@ -52,7 +52,7 @@ export function Hero() {
               className="mt-8 flex flex-wrap items-center gap-5 sm:mt-10 sm:gap-6"
             >
               <Button href={heroContent.learnMoreHref} variant="secondary" size="lg">
-                Learn More
+                Learn More ↓
               </Button>
               <Link
                 href={heroContent.viewProgramsHref}

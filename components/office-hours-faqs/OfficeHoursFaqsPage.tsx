@@ -48,7 +48,7 @@ export function OfficeHoursFaqsPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <section className="relative overflow-hidden">
+      <section className="relative flex min-h-svh flex-col overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src={sitePhotoUsage.officeHoursHero}
@@ -67,11 +67,8 @@ export function OfficeHoursFaqsPage() {
           </svg>
         </div>
 
-        <div className="relative z-20 mx-auto max-w-7xl px-6 pb-32 pt-28 lg:px-8 lg:pt-32">
+        <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-32 pt-28 lg:px-8 lg:pt-32">
           <div className="max-w-3xl">
-            <div className="mb-6 inline-flex items-center rounded-full bg-white/10 px-4 py-2 backdrop-blur-sm">
-              <span className="text-sm font-medium text-white">{officeHoursHero.eyebrow}</span>
-            </div>
             <h1 className="mb-8 text-left">
               <span className="block font-display text-6xl font-extrabold leading-none tracking-tight text-white md:text-7xl">
                 {officeHoursHero.title[0]}
@@ -179,7 +176,7 @@ export function OfficeHoursFaqsPage() {
         </div>
       </section>
 
-      <section id="office-hours-policy" className="relative overflow-hidden bg-white py-16">
+      <section id="office-hours-policy" className="relative overflow-hidden bg-[#fafaf8] py-16">
         <div className="absolute right-16 top-16 -z-10 h-64 w-64 rounded-full bg-[#1b4332]/5" />
         <div className="absolute bottom-16 left-16 -z-10 h-72 w-72 rounded-full bg-[#1b4332]/5" />
 
@@ -206,15 +203,20 @@ export function OfficeHoursFaqsPage() {
                   </span>
                   <h3 className="pt-1 text-xl font-bold text-[#1b4332]">{card.title}</h3>
                 </div>
-                <p className="mb-4 leading-relaxed text-slate-600">{card.intro}</p>
-                <ul className="space-y-3">
-                  {card.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-3 text-slate-600">
-                      <PolicyCheckIcon />
-                      <span className="leading-relaxed">{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
+                <p className="leading-relaxed text-slate-600">{card.intro}</p>
+                {card.bullets.length > 0 ? (
+                  <ul className="mt-4 space-y-3">
+                    {card.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-3 text-slate-600">
+                        <PolicyCheckIcon />
+                        <span className="leading-relaxed">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {card.note ? (
+                  <p className="mt-4 leading-relaxed text-slate-600">{card.note}</p>
+                ) : null}
               </article>
             ))}
           </div>
@@ -241,32 +243,48 @@ export function OfficeHoursFaqsPage() {
             <p className="max-w-2xl text-lg text-slate-600">{officeHoursFaqs.description}</p>
           </div>
 
-          <div className="space-y-4">
-            {officeHoursFaqs.items.map((item, index) => {
-              const isOpen = openIndex === index;
+          <div className="space-y-10">
+            {officeHoursFaqs.categories.map((category, categoryIndex) => {
+              const startIndex = officeHoursFaqs.categories
+                .slice(0, categoryIndex)
+                .reduce((count, group) => count + group.items.length, 0);
 
               return (
-                <div
-                  key={item.question}
-                  className="overflow-hidden rounded-2xl border border-[#1b4332]/5 bg-white shadow-md transition-all duration-300"
-                >
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-slate-50"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenIndex(isOpen ? -1 : index)}
-                  >
-                    <span className="pr-4 text-lg font-semibold text-[#1b4332]">{item.question}</span>
-                    <ChevronIcon open={isOpen} />
-                  </button>
-                  <div
-                    className={`grid transition-all duration-300 ease-in-out ${
-                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <p className="px-6 pb-5 leading-relaxed text-slate-600">{item.answer}</p>
-                    </div>
+                <div key={category.title}>
+                  <h3 className="mb-4 text-xl font-bold text-[#1b4332]">{category.title}</h3>
+                  <div className="space-y-4">
+                    {category.items.map((item, itemIndex) => {
+                      const index = startIndex + itemIndex;
+                      const isOpen = openIndex === index;
+
+                      return (
+                        <div
+                          key={item.question}
+                          className="overflow-hidden rounded-2xl border border-[#1b4332]/5 bg-white shadow-md transition-all duration-300"
+                        >
+                          <button
+                            type="button"
+                            className="flex w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-slate-50"
+                            aria-expanded={isOpen}
+                            onClick={() => setOpenIndex(isOpen ? -1 : index)}
+                          >
+                            <span className="pr-4 text-lg font-semibold text-[#1b4332]">
+                              {item.question}
+                            </span>
+                            <ChevronIcon open={isOpen} />
+                          </button>
+                          <div
+                            className={`grid transition-all duration-300 ease-in-out ${
+                              isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                            }`}
+                          >
+                            <div className="overflow-hidden">
+                              <p className="px-6 pb-5 leading-relaxed text-slate-600">{item.answer}</p>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               );

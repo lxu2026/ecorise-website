@@ -1,6 +1,25 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/summer-camp",
+        destination: "/sustainability-camp",
+        permanent: true,
+      },
+      {
+        source: "/summer-camp/:path*",
+        destination: "/sustainability-camp/:path*",
+        permanent: true,
+      },
+      {
+        source: "/community",
+        destination: "/events",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",

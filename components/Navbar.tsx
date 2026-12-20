@@ -17,14 +17,14 @@ function DesktopNavLink({ item }: { item: NavItem }) {
   if (item.hasDropdown) {
     return (
       <div className="group relative">
-        <button
-          type="button"
+        <Link
+          href={item.href}
           className="flex items-center text-base font-medium text-black transition-colors hover:text-ecorise-600"
         >
-          {item.label}
+          {item.shortLabel ?? item.label}
           <ChevronDown />
-        </button>
-        <div className="invisible absolute left-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-gray-100 bg-white opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:opacity-100">
+        </Link>
+        <div className="invisible absolute left-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-xl border border-gray-100 bg-white opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
           <div className="py-2">
             {item.dropdownItems.map((sub) => (
               <Link
@@ -61,9 +61,13 @@ function MobileNavItem({
   if (item.hasDropdown) {
     return (
       <div className="mb-2">
-        <div className="border-b border-gray-100 py-2 text-base font-semibold text-black">
+        <Link
+          href={item.href}
+          onClick={onNavigate}
+          className="block border-b border-gray-100 py-2 text-base font-semibold text-black"
+        >
           {item.label}
-        </div>
+        </Link>
         {item.dropdownItems.map((sub) => (
           <Link
             key={sub.label}
@@ -122,7 +126,7 @@ export function Navbar() {
             <Logo />
           </div>
 
-          <nav className="hidden shrink-0 items-center gap-4 md:flex lg:gap-6 xl:gap-8">
+          <nav className="hidden shrink-0 items-center gap-4 lg:flex lg:gap-4 xl:gap-8">
             {navItems.map((item) => (
               <DesktopNavLink key={item.label} item={item} />
             ))}
@@ -133,7 +137,7 @@ export function Navbar() {
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
             onClick={() => setIsOpen((prev) => !prev)}
-            className="hamburger-menu flex items-center md:hidden"
+            className="hamburger-menu flex items-center lg:hidden"
           >
             <div className="space-y-1.5">
               <span
@@ -157,8 +161,8 @@ export function Navbar() {
       </div>
 
       <div
-        className={`mobile-menu absolute w-full overflow-hidden bg-white shadow-md transition-all duration-300 md:hidden ${
-          isOpen ? "max-h-screen border-t border-gray-100" : "max-h-0"
+        className={`mobile-menu absolute w-full overflow-y-auto bg-white shadow-md transition-all duration-300 lg:hidden ${
+          isOpen ? "max-h-[calc(100vh-5rem)] border-t border-gray-100" : "max-h-0 overflow-hidden"
         }`}
       >
         <div className="px-4 py-3">
