@@ -1,5 +1,6 @@
 import { PresentationViewer } from "@/components/events/PresentationViewer";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
+import { Button } from "@/components/ui/Button";
 import {
   eventGalleryPhotos,
   type EcoRiseEvent,
@@ -128,37 +129,12 @@ export function EventRecapPage({ event }: { event: EcoRiseEvent }) {
             </h2>
             <div className="mt-3 h-1 w-16 rounded-full bg-[#1b4332]" />
             <p className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
-              EcoRise recorded the {event.title}. Watch the recording here, or open the
-              full video in a separate tab.
+              EcoRise recorded the {event.title}. Watch the presentation in a new tab.
             </p>
-            <div className="mt-8 overflow-hidden rounded-2xl bg-[#fafaf8] shadow-lg ring-1 ring-slate-200/80">
-              <div className="flex flex-col gap-3 border-b border-slate-200 bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-                <p className="text-sm font-semibold text-[#1b4332]">{event.recording.title}</p>
-                <a
-                  href={event.recording.openHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-sm font-semibold text-[#315630] transition-colors hover:text-ecorise-600"
-                >
-                  {event.recording.openLabel}
-                  <span aria-hidden="true" className="ml-1">
-                    →
-                  </span>
-                </a>
-              </div>
-              <div className="bg-[#1b4332]/5 p-3 sm:p-5">
-                <video
-                  className="aspect-video w-full rounded-lg bg-black"
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={event.recording.poster}
-                >
-                  <source src={event.recording.src} type="video/mp4" />
-                  Your browser does not support the video tag. Use the link above to open
-                  the full recording.
-                </video>
-              </div>
+            <div className="mt-8">
+              <Button href={event.recording.href} variant="primary" size="lg">
+                {event.recording.label}
+              </Button>
             </div>
           </AnimateOnScroll>
         ) : null}

@@ -22,11 +22,8 @@ export type EventPresentation = {
 };
 
 export type EventRecording = {
-  title: string;
-  src: string;
-  openHref: string;
-  openLabel: string;
-  poster?: string;
+  href: string;
+  label: string;
 };
 
 export type EcoRiseEvent = {
@@ -266,11 +263,8 @@ export const events: EcoRiseEvent[] = [
       openLabel: "Open full presentation",
     },
     recording: {
-      title: "NVeco Talk recording",
-      src: "/presentations/nveco-talk.mp4",
-      openHref: "/presentations/nveco-talk.mp4",
-      openLabel: "Open full recording",
-      poster: nvecoPhotos.classroom.src,
+      href: "https://drive.google.com/file/d/10UP3A4enu9bxxZKHC57i13QryYdDmtuA/view?usp=sharing",
+      label: "Watch the NVeco Presentation",
     },
     coverImage: nvecoPhotos.classroom,
     additionalImages: [
