@@ -75,6 +75,11 @@ export const officeHoursPolicy = {
     "If any of these policies are not followed, we reserve the right to cancel your request.",
 };
 
+type OfficeHoursFaqItem = {
+  question: string;
+  answer: string;
+};
+
 const officeHoursFaqCategories = [
   {
     title: "General",
@@ -194,7 +199,12 @@ export const officeHoursFaqs = {
   description:
     "Find answers about EcoRise programs, registration, and office hours.",
   categories: officeHoursFaqCategories,
-  items: officeHoursFaqCategories.flatMap((category) => category.items),
+  items: officeHoursFaqCategories.flatMap((category): OfficeHoursFaqItem[] =>
+    category.items.map((item) => ({
+      question: item.question,
+      answer: item.answer,
+    })),
+  ),
 };
 
 export const officeHoursContact = {
