@@ -56,10 +56,20 @@ const faqQuestions = [
   "Are EcoRise programs free?",
 ] as const;
 
-export const greenDream2027Faqs = faqQuestions.map((question) => {
-  const item = officeHoursFaqs.items.find((faq) => faq.question === question);
-  if (!item) {
-    throw new Error(`Missing FAQ: ${question}`);
-  }
-  return item;
-});
+export type GreenDream2027Faq = {
+  question: string;
+  answer: string;
+};
+
+export const greenDream2027Faqs: GreenDream2027Faq[] = faqQuestions.map(
+  (question) => {
+    const item = officeHoursFaqs.items.find((faq) => faq.question === question);
+    if (!item) {
+      throw new Error(`Missing FAQ: ${question}`);
+    }
+    return {
+      question: item.question,
+      answer: item.answer,
+    };
+  },
+);
