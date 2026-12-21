@@ -1,15 +1,36 @@
 export type NavItem =
-  | { label: string; href: string; hasDropdown?: false }
+  | { label: string; shortLabel?: string; href: string; hasDropdown?: false }
   | {
       label: string;
+      shortLabel?: string;
       href: string;
       hasDropdown: true;
       dropdownItems: { label: string; href: string }[];
     };
 
 export const navItems: NavItem[] = [
-  { label: "Summer Camp", href: "/summer-camp" },
-  { label: "Green Dream", href: "/green-dream-challenge" },
+  {
+    label: "Sustainability Camp",
+    href: "/sustainability-camp",
+    hasDropdown: true,
+    dropdownItems: [
+      { label: "About Camp", href: "/sustainability-camp" },
+      { label: "Camp 2027", href: "/sustainability-camp/2027" },
+      { label: "Camp 2026", href: "/sustainability-camp/2026" },
+    ],
+  },
+  {
+    label: "Green Dream Challenge",
+    shortLabel: "Green Dream",
+    href: "/green-dream-challenge",
+    hasDropdown: true,
+    dropdownItems: [
+      { label: "About Green Dream", href: "/green-dream-challenge" },
+      { label: "Green Dream 2027", href: "/green-dream-challenge/2027" },
+      { label: "Green Dream 2026", href: "/green-dream-challenge/2026" },
+    ],
+  },
+  { label: "Events", href: "/events" },
   { label: "Office Hours & FAQs", href: "/office-hours-faqs" },
   { label: "About Us", href: "/about" },
   { label: "Sponsors", href: "/sponsors" },
@@ -46,7 +67,7 @@ export const heroCollagePhotos = [
   },
   {
     src: "/images/home/hero/hero-grid-12.jpg",
-    alt: "EcoRise mentor guiding students through a hands-on workshop activity",
+    alt: "EcoRise mentor guiding students through a workshop activity",
     objectPosition: "60% 40%",
   },
   {
@@ -78,9 +99,9 @@ export const heroCollagePhotos = [
 
 export const programs = [
   {
-    title: "Summer Camp",
+    title: "Sustainability Camp",
     description:
-      "Hands-on outdoor learning where students explore ecosystems, renewable energy, and sustainable design through immersive week-long adventures.",
+      "Outdoor learning where students explore ecosystems, renewable energy, and sustainable design through immersive week-long adventures.",
     tag: "Seasonal",
     gradient: "from-ecorise-400 to-ecorise-700",
   },
@@ -94,7 +115,7 @@ export const programs = [
   {
     title: "Community Workshops",
     description:
-      "Interactive sessions for families and educators covering composting, urban gardening, water conservation, and hands-on environmental projects.",
+      "Interactive sessions for families and educators covering composting, urban gardening, water conservation, and environmental projects.",
     tag: "Year-round",
     gradient: "from-[#c1eb84] to-ecorise-600",
   },
@@ -118,22 +139,22 @@ export type ImpactGlanceCard = {
 export const impactAtAGlanceContent = {
   title: "Impact at a Glance",
   subtitle:
-    "EcoRise connects students, schools, and sponsors to build a greener future—turning classroom curiosity into real-world sustainability action across our community.",
+    "EcoRise works with students, schools, and sponsors to provide sustainability education—helping students develop environmental projects.",
   cards: [
     {
-      value: 257,
+      value: 293,
       label: "Students Taught",
       description:
-        "Young leaders inspired through camps, workshops, and hands-on sustainability experiences.",
+        "Students who took part in camps, workshops, and sustainability experiences.",
     },
     {
-      value: 37,
+      value: 38,
       label: "Schools Represented",
       description:
-        "Students from 37 schools participated in EcoRise programs across the community.",
+        "Students from 38 schools participated in EcoRise programs across the community.",
     },
     {
-      value: 3000,
+      value: 5100,
       prefix: "$",
       suffix: "+",
       label: "Funding Raised",
@@ -141,10 +162,10 @@ export const impactAtAGlanceContent = {
         "Community support, grants, and sponsorships helping provide free environmental education programs.",
     },
     {
-      value: 58,
+      value: 64,
       label: "Student Leaders",
       description:
-        "High school mentors and camp leaders empowering younger students while developing leadership skills.",
+        "High school mentors and camp leaders who support younger students while developing their own leadership skills.",
     },
   ] satisfies ImpactGlanceCard[],
 } as const;
@@ -152,12 +173,12 @@ export const impactAtAGlanceContent = {
 export const inTheNewsContent = {
   title: "In The News",
   subtitle:
-    "Our mission has been featured by local media outlets, highlighting our commitment to advancing environmental literacy and empowering the next generation of sustainability leaders in Naperville and beyond.",
+    "Local media outlets have featured EcoRise's work to make environmental education more accessible to students.",
   features: [
     {
       title: "Daily Herald Feature",
       description:
-        "During our summer camp program, EcoRise was featured by the Daily Herald. The article highlighted our mission to make environmental literacy accessible and our work bringing together over 100 local youth at the 95th Street Library to design hands-on sustainability projects for the community.",
+        "During our Sustainability Camp program, EcoRise was featured by the Daily Herald. The article highlighted our mission to make environmental literacy accessible and our work bringing together over 100 local youth at the 95th Street Library to design sustainability projects for the community.",
       ctaLabel: "Read the Article",
       ctaHref:
         "https://www.dailyherald.com/20260713/submitted-content/napervilles-ecorise-wraps-up-free-environmental-summer-camp-for-youth/",
@@ -165,7 +186,7 @@ export const inTheNewsContent = {
       images: {
         primary: {
           src: "/images/about/95th-street-library.jpg",
-          alt: "95th Street Library in Naperville, where EcoRise summer camp was held",
+          alt: "95th Street Library in Naperville, where EcoRise Sustainability Camp was held",
         },
         secondary: {
           src: "/images/about/daily-herald-sign.jpg",
@@ -176,7 +197,7 @@ export const inTheNewsContent = {
     {
       title: "White Eagle Elementary School Support",
       description:
-        "EcoRise is proud to be supported by local educators in District 204. Our summer camp program was officially shared with the community in the White Eagle Elementary School newsletter to help reach local families.",
+        "EcoRise is proud to be supported by local educators in District 204. Our Sustainability Camp program was officially shared with the community in the White Eagle Elementary School newsletter to help reach local families.",
       ctaLabel: "View the Newsletter",
       ctaHref: "https://app.smore.com/n/mf1er-white-eagle-elementary-news",
       imagePosition: "right",
@@ -206,7 +227,7 @@ export const events = [
       "Top student teams present their environmental solutions to a panel of educators and industry mentors.",
   },
   {
-    title: "Summer Camp Registration Opens",
+    title: "Sustainability Camp Registration Opens",
     date: "June 1, 2026",
     location: "Online & In-Person",
     description:
@@ -215,7 +236,7 @@ export const events = [
 ] as const;
 
 export const programAnchors = {
-  "Summer Camp": "summer-camp",
+  "Sustainability Camp": "sustainability-camp",
   "Green Dream Challenge": "green-dream-challenge",
 } as const;
 
@@ -233,13 +254,9 @@ export type CurrentSponsor = {
 };
 
 export const sponsorsPage = {
-  heroEyebrow: "Powered by our community",
-  heroTitleLead: "The people behind",
-  heroDescription: [
-    "EcoRise is powered by the generosity of businesses, families, and community",
-    "partners who believe in the next generation. Every donation helps provide hands-on",
-    "sustainability education, leadership opportunities, and environmental programs for students.",
-  ],
+  heroTitle: "Our Sponsors",
+  heroDescription:
+    "EcoRise works with businesses, families, and community organizations to provide environmental education, mentorship, and opportunities for students to develop sustainability projects.",
   ctaLabel: "See perks of becoming a sponsor",
   ctaHref: "#sponsorship-tiers",
 } as const;
@@ -253,7 +270,7 @@ export const currentSponsors: CurrentSponsor[] = [
     url: "https://www.att.com",
     year: 2026,
     description:
-      "Supporting venue rental to provide students with a welcoming space for the EcoRise Summer Camp and Green Dream Challenge.",
+      "AT&T is a telecommunications company that provides wireless and internet service. Its $2,000 contribution helped cover venue rental for Sustainability Camp and the Green Dream Challenge.",
   },
   {
     name: "Oxy",
@@ -263,7 +280,7 @@ export const currentSponsors: CurrentSponsor[] = [
     url: "https://www.oxy.com",
     year: 2026,
     description:
-      "Supporting Green Dream Challenge awards that recognize outstanding student sustainability projects and innovation.",
+      "Oxy is an international energy company. The $1,000 contribution went toward awards for the Green Dream Challenge.",
   },
   {
     name: "Rockwell Automation",
@@ -273,7 +290,7 @@ export const currentSponsors: CurrentSponsor[] = [
     url: "https://www.rockwellautomation.com",
     year: 2026,
     description:
-      "Supporting Summer Camp supplies, hands-on activities, and educational materials for EcoRise students.",
+      "Rockwell Automation develops industrial automation technology for manufacturers. EcoRise used its $200 contribution to purchase supplies for Sustainability Camp.",
   },
   {
     name: "Costco",
@@ -284,7 +301,18 @@ export const currentSponsors: CurrentSponsor[] = [
     logoWide: true,
     year: 2026,
     description:
-      "Supporting Summer Camp printing, educational materials, and student activity supplies.",
+      "Costco runs membership warehouses for groceries and household goods. Its $100 contribution paid for printing and educational materials.",
+  },
+  {
+    name: "Aurora Dentrix",
+    amount: 100,
+    tier: "bronze",
+    logo: "/images/sponsors/aurora-dentrix.png",
+    url: "https://www.auroradentrix.com",
+    logoWide: true,
+    year: 2026,
+    description:
+      "Aurora Dentrix is a dental practice founded in Aurora in 1976, with offices serving Aurora and nearby communities. The practice contributed $100 to EcoRise.",
   },
 ];
 
@@ -294,7 +322,7 @@ export const sponsorshipTiers = [
     label: "Gold",
     range: "$1,000+",
     description:
-      "Everything in Silver, plus premium logo placement at Summer Camp and Green Dream Challenge, a featured spotlight on our website homepage, and recognition on event banners and materials.",
+      "Everything in Silver, plus premium logo placement at Sustainability Camp and Green Dream Challenge, a featured spotlight on our website homepage, and recognition on event banners and materials.",
     badgeClass: "bg-amber-100 text-amber-900",
     priceClass: "text-amber-500",
     borderClass: "border-amber-300 shadow-amber-100/40 ring-1 ring-amber-200/60",
@@ -354,15 +382,14 @@ export const galleryItems = [
   { label: "Student Showcase", gradient: "from-ecorise-200 to-ecorise-600" },
 ] as const;
 
-export const footerQuickLinks = [
-  { label: "Home", href: "/" },
-  { label: "Summer Camp", href: "/summer-camp" },
-  { label: "Green Dream", href: "/green-dream-challenge" },
-  { label: "Office Hours", href: "/office-hours-faqs" },
-  { label: "About Us", href: "/about" },
-  { label: "Community", href: "/community" },
-  { label: "Sponsors", href: "/sponsors" },
-] as const;
+export const footerQuickLinks = navItems.flatMap((item) =>
+  item.hasDropdown
+    ? [
+        { label: item.shortLabel ?? item.label, href: item.href },
+        ...item.dropdownItems,
+      ]
+    : [{ label: item.label, href: item.href }],
+);
 
 export const footerSocialLinks = [
   {
@@ -380,19 +407,24 @@ export const footerSocialLinks = [
     href: "https://discord.gg/88CFQUDQD8",
     icon: "discord",
   },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@ecorisenfp",
+    icon: "tiktok",
+  },
 ] as const;
 
 /** @deprecated Use footerQuickLinks */
 export const footerLinks = {
   programs: [
-    { label: "Summer Camp", href: "/summer-camp" },
+    { label: "Sustainability Camp", href: "/sustainability-camp" },
     { label: "Green Dream", href: "/green-dream-challenge" },
     { label: "Office Hours & FAQs", href: "/office-hours-faqs" },
   ],
   about: [
     { label: "About Us", href: "/about" },
     { label: "Our Mission", href: "/about#mission" },
-    { label: "In the Community", href: "/community" },
+    { label: "Events", href: "/events" },
     { label: "Our Team", href: "/about#team" },
   ],
   connect: [

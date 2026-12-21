@@ -80,7 +80,6 @@ function InstructorCard({
     <AnimateOnScroll delay={delay}>
       <article className="h-full rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
         <h4 className="text-base font-bold text-[#1b4332] sm:text-lg">{member.name}</h4>
-        <p className="mt-1 text-sm font-medium text-ecorise-600">{member.role}</p>
         {member.bio ? (
           <p className="mt-3 text-sm leading-relaxed text-slate-600">{member.bio}</p>
         ) : null}
@@ -91,16 +90,16 @@ function InstructorCard({
 
 export function Team() {
   return (
-    <section id="team" className="scroll-mt-24 bg-white py-20 lg:py-28">
+    <section id="team" className="scroll-mt-24 bg-[#e7f2e4] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <AnimateOnScroll className="mx-auto mb-16 flex max-w-4xl flex-col items-center text-center">
           <h2 className="text-4xl font-bold text-[#1b4332] sm:text-5xl">Our Team</h2>
           <p className="mt-5 flex flex-col items-center text-base leading-relaxed text-slate-600 sm:text-lg">
             <span className="sm:whitespace-nowrap">
-              EcoRise is powered by passionate student leaders, dedicated mentors, and community partners
+              EcoRise is run by student leaders, mentors, and community partners
             </span>
             <span className="sm:whitespace-nowrap">
-              working together to inspire the next generation of environmental changemakers.
+              who support environmental education programs for students.
             </span>
           </p>
         </AnimateOnScroll>

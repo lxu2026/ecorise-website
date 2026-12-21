@@ -38,7 +38,7 @@ export function HeroCollage() {
   return (
     <div
       className="relative w-full"
-      aria-label="EcoRise summer camp session photos"
+      aria-label="EcoRise Sustainability Camp session photos"
     >
       <div
         className="pointer-events-none absolute -inset-14 rounded-[2.5rem] bg-[radial-gradient(circle_at_50%_45%,rgba(193,235,132,0.52),rgba(193,235,132,0.20)_55%,rgba(193,235,132,0.08)_78%,transparent_92%)] blur-3xl"

@@ -11,11 +11,11 @@ import {
   gdcHighlights,
   gdcJudges,
   gdcPrizes,
-  gdcProjectPaths,
   gdcWinners,
   type GdcJudgeEntry,
   type GdcWinnerEntry,
 } from "@/lib/green-dream-challenge-data";
+import { greenDreamHeroHeightClassName } from "@/lib/hero-collage-layout";
 import Image from "next/image";
 
 function CalendarIcon({ className = "h-4 w-4" }: { className?: string }) {
@@ -157,9 +157,11 @@ function JudgeCard({ judge }: { judge: GdcJudgeEntry }) {
             </span>
           </div>
         )}
-        <div className="absolute left-3 top-3">
-          <span className="inline-flex rounded-md bg-[#f2c029] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1b4332] sm:text-[11px]">
-            {judge.badge}
+        <div className="absolute left-3 right-3 top-3">
+          <span className="inline-flex max-w-full flex-col rounded-md bg-[#f2c029] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1b4332] sm:text-[11px]">
+            {judge.badge.split(", ").map((windowLabel) => (
+              <span key={windowLabel}>{windowLabel}</span>
+            ))}
           </span>
         </div>
       </div>
@@ -175,7 +177,7 @@ function JudgeCard({ judge }: { judge: GdcJudgeEntry }) {
 export function GreenDreamChallengePage() {
   return (
     <>
-      <section className="relative overflow-hidden pb-28 pt-28 text-white lg:pb-36 lg:pt-32">
+      <section className={`${greenDreamHeroHeightClassName} relative overflow-hidden pb-28 text-white lg:pb-36`}>
         {/* Solid EcoRise green base — stable contrast under headline/stats */}
         <div className="absolute inset-0 bg-[#1b4332]" aria-hidden="true" />
         {/* Crisp bg photo, low opacity, weighted to the right — not behind text */}
@@ -183,7 +185,7 @@ export function GreenDreamChallengePage() {
           src={gdcHeroBg}
           alt=""
           fill
-          priority
+          preload
           quality={95}
           className="object-cover object-right opacity-[0.28]"
           sizes="100vw"
@@ -212,10 +214,10 @@ export function GreenDreamChallengePage() {
 
         <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.2fr)] lg:gap-10 xl:gap-12">
-            <div className="max-w-xl lg:max-w-none">
-              <h1 className="font-display text-5xl font-bold uppercase tracking-tight sm:text-6xl lg:text-7xl lg:leading-[0.98] xl:text-[5.5rem]">
-                <span className="block text-white sm:inline">{gdcHero.title[0]}</span>{" "}
-                <span className="block text-[#f2c029] sm:inline drop-shadow-sm">{gdcHero.title[1]}</span>
+            <div className="min-w-0 max-w-xl lg:max-w-none">
+              <h1 className="max-w-full font-display text-4xl font-bold tracking-tight sm:text-5xl xl:text-6xl">
+                <span className="text-white">{gdcHero.title}</span>{" "}
+                <span className="text-[#f2c029]">{gdcHero.titleAccent}</span>
               </h1>
 
               <div className="mt-6 rounded-2xl border border-white/15 bg-black/30 p-5 sm:p-6">
@@ -244,9 +246,6 @@ export function GreenDreamChallengePage() {
                 <Button href={gdcHero.learnMoreHref} variant="inverseOutline" size="lg">
                   Learn More ↓
                 </Button>
-                <Button href={gdcHero.primaryCtaUrl} variant="accent" size="lg">
-                  {gdcHero.primaryCtaLabel}
-                </Button>
               </div>
             </div>
 
@@ -257,149 +256,71 @@ export function GreenDreamChallengePage() {
         </div>
       </section>
 
-      <section id="about-gdc" className="scroll-mt-24 bg-white pt-20 pb-10 lg:pt-28 lg:pb-14">
+      <section id="competition-recap" className="scroll-mt-24 bg-[#fafaf8] pt-20 pb-16 lg:pt-28 lg:pb-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex rounded-full bg-[#f2c029]/25 px-4 py-1.5 text-sm font-semibold text-[#1b4332]">
-              {gdcAbout.eyebrow}
-            </span>
-            <h2 className="mt-5 text-3xl font-bold text-[#1b4332] sm:text-4xl lg:text-5xl">
-              {gdcAbout.titlePrefix}{" "}
-              <span className="text-[#ca8a04]">{gdcAbout.titleAccent}</span>
-              {gdcAbout.titleSuffix}
+            <h2 className="text-3xl font-bold text-[#1b4332] sm:text-4xl lg:text-5xl">
+              {gdcAbout.heading}
             </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+              {gdcAbout.intro}
+            </p>
+            <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-[#1b4332]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f2c029] text-[#1b4332]">
+                  <CalendarIcon />
+                </span>
+                {gdcAbout.eventDate}
+              </span>
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-[#1b4332]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f2c029] text-[#1b4332]">
+                  <LocationIcon />
+                </span>
+                {gdcAbout.eventLocation}
+              </span>
+            </div>
           </div>
 
-          <div className="relative mx-auto mt-10 min-h-[20rem] max-w-5xl overflow-hidden rounded-3xl shadow-[0_20px_50px_rgba(27,67,50,0.18)] sm:mt-12 sm:min-h-[22rem]">
-            <div className="absolute inset-0 overflow-hidden">
+          <div className="mt-12 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+            <div className="grid gap-6">
+              {gdcContestDay.cards.map((card) => (
+                <article
+                  key={card.id}
+                  className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-[0_12px_40px_rgba(27,67,50,0.08)] sm:p-8"
+                >
+                  <div className="flex items-start gap-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f2c029] text-[#1b4332]">
+                      {card.icon === "clock" ? <ClockIcon /> : <AwardIcon />}
+                    </span>
+                    <h3 className="pt-2 text-xl font-bold text-[#1b4332] sm:text-2xl">{card.title}</h3>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base">{card.body}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_20px_50px_rgba(27,67,50,0.18)]">
               <Image
                 src={gdcAboutPhoto.src}
-                alt=""
+                alt={gdcAboutPhoto.alt}
                 fill
+                loading="eager"
                 quality={95}
-                className="object-cover object-center"
+                className="object-cover"
                 style={{ objectPosition: gdcAboutPhoto.objectPosition }}
-                sizes="(max-width: 1024px) 100vw, 1024px"
-                aria-hidden="true"
-              />
-              {/* Light left scrim so awards stay visible and white text stays readable */}
-              <div
-                className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent"
-                aria-hidden="true"
+                sizes="(max-width: 1024px) 100vw, 560px"
               />
             </div>
-
-            <div className="relative z-10 flex min-h-[20rem] flex-col justify-center px-6 py-10 text-white sm:min-h-[22rem] sm:px-10 sm:py-12 lg:px-12 lg:py-14">
-              <div className="max-w-xl border-l-4 border-[#f2c029] pl-5 sm:pl-6">
-                <h3 className="text-xl font-bold sm:text-2xl">{gdcAbout.cardHeading}</h3>
-                <div className="mt-4 space-y-3">
-                  {gdcAbout.paragraphs.map((paragraph) => (
-                    <p
-                      key={paragraph}
-                      className="text-pretty text-sm leading-relaxed text-white/90 sm:text-base"
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-                <span className="inline-flex items-center gap-2 text-sm font-medium">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f2c029] text-[#1b4332]">
-                    <CalendarIcon />
-                  </span>
-                  {gdcAbout.eventDate}
-                </span>
-                <span className="inline-flex items-center gap-2 text-sm font-medium">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f2c029] text-[#1b4332]">
-                    <LocationIcon />
-                  </span>
-                  {gdcAbout.eventLocation}
-                </span>
-              </div>
-            </div>
-
-            <span className="sr-only">{gdcAboutPhoto.alt}</span>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {gdcProjectPaths.map((path) => (
-              <div
-                key={path.id}
-                className={`rounded-2xl border-2 p-8 shadow-sm ${path.accentClass}`}
-              >
-                <h3
-                  className={`text-2xl font-bold uppercase tracking-[0.12em] sm:text-3xl ${path.titleClass}`}
-                >
-                  {path.title}
-                </h3>
-                <p className="mt-4 text-base leading-relaxed text-slate-700">
-                  {path.description}
-                </p>
-                <p className="mt-6 text-sm font-semibold text-[#1b4332]">Judged on:</p>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {path.judgingCriteria.map((criterion) => (
-                    <li
-                      key={criterion}
-                      className={`rounded-full px-3 py-1 text-xs font-semibold ${path.badgeClass}`}
-                    >
-                      {criterion}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-gradient-to-b from-white via-[#f7faf5] to-white pt-10 pb-20 lg:pt-14 lg:pb-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-bold text-[#1b4332] sm:text-4xl lg:text-5xl">
-              {gdcContestDay.title}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-              {gdcContestDay.subtitle}
-            </p>
-            <p className="mt-3 inline-flex items-center justify-center gap-2 text-sm font-medium text-[#1b4332]/80">
-              <LocationIcon className="h-4 w-4 text-[#ca8a04]" />
-              {gdcContestDay.venueLine}
-            </p>
-          </div>
-
-          <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2 lg:mt-14">
-            {gdcContestDay.cards.map((card) => (
-              <article
-                key={card.id}
-                className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-[0_12px_40px_rgba(27,67,50,0.08)] sm:p-8"
-              >
-                <div className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f2c029] text-[#1b4332]">
-                    {card.icon === "clock" ? <ClockIcon /> : <AwardIcon />}
-                  </span>
-                  <div>
-                    <h3 className="text-xl font-bold text-[#1b4332] sm:text-2xl">{card.title}</h3>
-                    <p className="mt-1 text-sm text-slate-500">{card.dateLabel}</p>
-                  </div>
-                </div>
-                <ul className="mt-6 space-y-3">
-                  {card.bullets.map((bullet) => (
-                    <li key={bullet} className="flex gap-3 text-sm leading-relaxed text-slate-700 sm:text-base">
-                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#f2c029]" aria-hidden="true" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-
-          <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-3xl bg-[#f2c029] px-5 py-8 shadow-[0_16px_48px_rgba(242,192,41,0.35)] sm:mt-12 sm:px-8 sm:py-10 lg:px-10">
-            <h3 className="text-center text-2xl font-bold text-[#1b4332] sm:text-3xl">
+      <section id="prize-structure" className="scroll-mt-24 bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-5xl px-6 lg:px-8">
+          <div className="overflow-hidden rounded-3xl bg-[#f2c029] px-5 py-8 shadow-[0_16px_48px_rgba(242,192,41,0.35)] sm:px-8 sm:py-10 lg:px-10">
+            <h2 className="text-center text-3xl font-bold text-[#1b4332] sm:text-4xl">
               {gdcPrizes.title}
-            </h3>
+            </h2>
             <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
               {gdcPrizes.places.map((prize) => (
                 <div
@@ -418,7 +339,7 @@ export function GreenDreamChallengePage() {
         </div>
       </section>
 
-      <section className="bg-white pt-6 pb-20 lg:pt-10 lg:pb-28">
+      <section className="bg-[#fafaf8] pt-6 pb-20 lg:pt-10 lg:pb-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold text-[#1b4332] sm:text-4xl lg:text-5xl">
@@ -464,18 +385,15 @@ export function GreenDreamChallengePage() {
 
       <section
         id="winners"
-        className="scroll-mt-24 bg-gradient-to-b from-[#f4f8f5] via-white to-[#f7faf5] pt-16 pb-20 lg:pt-24 lg:pb-28"
+        className="scroll-mt-24 bg-white pt-16 pb-20 lg:pt-24 lg:pb-28"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold text-[#1b4332] sm:text-4xl lg:text-5xl">
-              2026 Green Dream Challenge{" "}
-              <span className="text-[#ca8a04]">{gdcWinners.titleAccent}</span>
+              {gdcWinners.title}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-              {gdcWinners.introBefore}
-              <span className="font-semibold text-[#ca8a04]">{gdcWinners.introAccent}</span>
-              {gdcWinners.introAfter}
+              {gdcWinners.intro}
             </p>
           </div>
 
@@ -565,17 +483,23 @@ export function GreenDreamChallengePage() {
             ))}
           </div>
 
-          {/* Rising Stars — equal peer awards, no ordinal ranking */}
-          <div className="mt-14 text-center sm:mt-16">
-            <h3 className="text-2xl font-bold text-[#1b4332] sm:text-3xl">
+        </div>
+      </section>
+
+      <section
+        id="rising-star-awards"
+        className="scroll-mt-24 bg-[#fafaf8] pt-16 pb-20 lg:pt-24 lg:pb-28"
+      >
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-bold text-[#1b4332] sm:text-4xl lg:text-5xl">
               {gdcWinners.risingStarsHeading}
-            </h3>
-            <p className="mt-2 text-sm text-slate-500 sm:text-base">
-              Special recognition for younger students with outstanding environmental
-              projects.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+              Special recognition for younger students with outstanding environmental projects.
             </p>
           </div>
-          <div className="mx-auto mt-6 flex max-w-3xl flex-wrap justify-center gap-5">
+          <div className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-5">
             {gdcWinners.risingStars.map((entry) => (
               <article
                 key={entry.projectName}
@@ -590,7 +514,7 @@ export function GreenDreamChallengePage() {
                   <span className="inline-flex rounded-full bg-[#f2c029] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1b4332]">
                     Rising Star
                   </span>
-                  <h4 className="mt-2 text-lg font-bold text-[#1b4332]">{entry.projectName}</h4>
+                  <h3 className="mt-2 text-lg font-bold text-[#1b4332]">{entry.projectName}</h3>
                   <p className="mt-1 text-sm font-medium text-[#1b4332]/70">{entry.teamNames}</p>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{entry.description}</p>
                 </div>
@@ -602,7 +526,7 @@ export function GreenDreamChallengePage() {
 
       <section
         id="judges"
-        className="scroll-mt-24 bg-white pt-16 pb-20 lg:pt-24 lg:pb-28"
+        className="scroll-mt-24 bg-[#e7f2e4] pt-16 pb-20 lg:pt-24 lg:pb-28"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">

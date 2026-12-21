@@ -47,7 +47,7 @@ function formatAmount(amount: number) {
 
 function SponsorsHero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#0f2419] via-[#1b4332] to-[#163828] pb-24 pt-28 text-white sm:pb-28 sm:pt-32 lg:pb-32 lg:pt-36">
+    <section className="relative flex min-h-svh flex-col justify-center overflow-hidden bg-gradient-to-br from-[#0f2419] via-[#1b4332] to-[#163828] pb-24 pt-28 text-white sm:pb-28 sm:pt-32 lg:pb-32 lg:pt-36">
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.35]"
         style={{
@@ -60,26 +60,12 @@ function SponsorsHero() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_100%,rgba(242,192,41,0.08),transparent_45%)]" />
 
       <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-sm">
-          <span className="h-2 w-2 rounded-full bg-[#f2c029]" aria-hidden="true" />
-          {sponsorsPage.heroEyebrow}
-        </span>
-
-        <h1 className="mt-8 font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
-          <span className="block text-white">{sponsorsPage.heroTitleLead}</span>
-          <span className="mt-2 block">
-            <span className="text-[#f2c029]">every </span>
-            <span className="text-[#c1eb84]">green </span>
-            <span className="text-[#a8e06a]">future</span>
-          </span>
+        <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+          {sponsorsPage.heroTitle}
         </h1>
 
-        <p className="mx-auto mt-6 flex max-w-3xl flex-col items-center text-base leading-relaxed text-white/75 sm:text-lg">
-          {sponsorsPage.heroDescription.map((line) => (
-            <span key={line} className="sm:whitespace-nowrap">
-              {line}
-            </span>
-          ))}
+        <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-white/75 sm:text-lg">
+          {sponsorsPage.heroDescription}
         </p>
 
         <div className="mt-10">
@@ -119,18 +105,18 @@ function SponsorCard({
           rel="noopener noreferrer"
           aria-label={`Visit ${sponsor.name} website`}
           className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition-transform group-hover:scale-[1.02] ${
-            isWideLogo ? "h-14 w-24 px-2" : "h-14 w-14"
+            isWideLogo ? "h-14 w-32 px-2 sm:h-16 sm:w-40" : "h-14 w-14"
           }`}
         >
           <Image
             src={sponsor.logo}
             alt=""
-            width={isWideLogo ? 88 : 48}
-            height={48}
+            width={isWideLogo ? 144 : 48}
+            height={isWideLogo ? 40 : 48}
             unoptimized={isWideLogo}
             className={
               isWideLogo
-                ? "h-auto max-h-10 w-full object-contain"
+                ? "h-auto max-h-10 w-full object-contain sm:max-h-12"
                 : "h-10 w-10 object-contain"
             }
           />
@@ -220,10 +206,8 @@ function SponsorshipTiersSection() {
           <h2 className="text-3xl font-bold text-[#1b4332] sm:text-4xl">
             Sponsorship tiers
           </h2>
-          <p className="mt-4 flex justify-center text-base leading-relaxed text-slate-600 sm:text-lg">
-            <span className="sm:whitespace-nowrap">
-              The more you give, the more visibility you receive. Here is what each tier unlocks.
-            </span>
+          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+            Explore the recognition and benefits available at each sponsorship level.
           </p>
         </div>
 
@@ -260,10 +244,8 @@ function InKindSection() {
           <h2 className="text-3xl font-bold text-[#1b4332] sm:text-4xl">
             In-kind donations
           </h2>
-          <p className="mt-4 flex justify-center text-base leading-relaxed text-slate-600 sm:text-lg">
-            <span className="sm:whitespace-nowrap">
-              These local partners support EcoRise through food, services, and other in-kind contributions.
-            </span>
+          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+            These organizations support EcoRise through food donations, services, and other in-kind contributions.
           </p>
         </div>
 
@@ -292,16 +274,28 @@ function InKindSection() {
             </a>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
 
-        <p className="mt-14 text-center text-sm text-slate-600">
-          Interested in partnering with EcoRise?{" "}
-          <a
-            href={`mailto:${officeHoursContact.email}`}
-            className="font-semibold text-ecorise-600 transition-colors hover:text-ecorise-700"
-          >
-            Get in touch
-          </a>
+function BecomeSponsorSection() {
+  return (
+    <section className="bg-[#4a7c44] py-16 text-white lg:py-20">
+      <div className="mx-auto max-w-3xl px-6 text-center lg:px-8">
+        <h2 className="font-display text-3xl font-bold sm:text-4xl">
+          Become a Sponsor
+        </h2>
+        <p className="mt-4 text-lg leading-relaxed text-white/85">
+          Interested in supporting EcoRise&apos;s programs or learning more about
+          sponsorship opportunities? Contact our team to discuss a potential
+          partnership.
         </p>
+        <div className="mt-8 flex justify-center">
+          <Button href={`mailto:${officeHoursContact.email}`} variant="accent" size="lg">
+            Contact Us
+          </Button>
+        </div>
       </div>
     </section>
   );
@@ -336,6 +330,7 @@ export function Sponsors() {
 
       <SponsorshipTiersSection />
       <InKindSection />
+      <BecomeSponsorSection />
     </>
   );
 }

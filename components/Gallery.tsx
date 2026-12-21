@@ -11,7 +11,7 @@ export function Gallery() {
           <SectionHeading
             eyebrow="Gallery"
             title="Moments That Inspire Change"
-            description="A glimpse into the hands-on learning, community projects, and celebrations that define the EcoRise experience."
+            description="A glimpse into the learning, community projects, and celebrations that define the EcoRise experience."
           />
         </AnimateOnScroll>
 

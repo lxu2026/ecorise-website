@@ -10,7 +10,7 @@ export function OurPrograms() {
           Our Programs
         </h3>
         <p className="mx-auto mt-5 max-w-2xl text-xl text-slate-600 sm:text-2xl">
-          Explore hands-on sustainability programs for K–12 students
+          Discover how we bring sustainability education to students.
         </p>
       </div>
 
@@ -30,7 +30,7 @@ export function OurPrograms() {
               className="object-cover"
               style={{ objectPosition: program.objectPosition ?? "center center" }}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 450px"
-              priority={program.title === "Summer Camp"}
+              priority={program.title === "Sustainability Camp"}
             />
 
             <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/5 to-transparent transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0" />

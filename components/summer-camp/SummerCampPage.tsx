@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/Button";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 import {
+  campHeroSectionClassName,
   heroCollageGridClassName,
   heroCollageInnerClassName,
   heroCollageWrapperClassName,
@@ -324,26 +325,21 @@ function CampWeekSection({ week }: { week: CampWeek }) {
 export function SummerCampPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#1b4332] via-[#2d5a3d] to-[#4a7c44] pb-16 pt-28 text-white lg:pb-20 lg:pt-36">
+      <section className={campHeroSectionClassName}>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(193,235,132,0.18),transparent_55%)]" />
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="relative mx-auto w-full max-w-7xl px-6 lg:px-8">
           <div className={heroCollageGridClassName}>
             <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#c1eb84]/35 bg-white/5 px-4 py-2 text-sm font-semibold tracking-wide text-[#c1eb84]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#c1eb84]" aria-hidden="true" />
-              {campHero.eyebrow}
-            </span>
-
-            <h1 className="mt-6 font-display text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl lg:leading-[1.05] xl:text-[5.25rem]">
+            <h1 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">
               <span className="text-white">{campHero.titleMain}</span>{" "}
               <span className="text-[#c1eb84]">{campHero.titleAccent}</span>
             </h1>
 
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl lg:mt-10 lg:max-w-lg lg:text-[1.35rem] lg:leading-[1.65]">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90">
               {campHero.description}
             </p>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap lg:mt-12">
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
               <Button
                 href="#camp-sessions"
                 variant="accent"
@@ -353,16 +349,16 @@ export function SummerCampPage() {
                 Explore Camp ↓
               </Button>
               <Button
-                href={campHero.registerUrl}
+                href="/green-dream-challenge/2026"
                 variant="inverseOutline"
                 size="lg"
                 className="px-8 py-4 text-base sm:text-lg"
               >
-                {campHero.registerLabel} →
+                Green Dream 2026 →
               </Button>
             </div>
 
-            <div className="mt-14 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-10 sm:gap-6 lg:mt-16">
+            <div className="mt-8 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-6 sm:gap-6">
               {campHero.stats.map((stat) => (
                 <div key={stat.label}>
                   <p className="text-3xl font-bold sm:text-4xl lg:text-5xl">{stat.value}</p>
@@ -381,7 +377,7 @@ export function SummerCampPage() {
         </div>
       </section>
 
-      <section id="camp-sessions" className="scroll-mt-24 bg-white pb-20 pt-12 lg:pb-28 lg:pt-16">
+      <section id="camp-sessions" className="scroll-mt-24 bg-[#fafaf8] pb-20 pt-12 lg:pb-28 lg:pt-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold text-[#1b4332] sm:text-4xl">

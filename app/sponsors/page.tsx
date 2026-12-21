@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Sponsors | EcoRise",
   description:
-    "Meet the partners behind EcoRise and explore sponsorship tiers that support K–12 sustainability education.",
+    "Meet EcoRise sponsors and explore sponsorship opportunities that support environmental education for students.",
 };
 
 export default function SponsorsPage() {

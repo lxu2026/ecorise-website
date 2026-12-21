@@ -1,11 +1,11 @@
-import { GreenDreamChallengePage } from "@/components/green-dream-challenge/GreenDreamChallengePage";
+import { GreenDreamAboutPage } from "@/components/green-dream-challenge/GreenDreamAboutPage";
 import { Navbar } from "@/components/Navbar";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Green Dream Challenge | EcoRise",
+  title: "About Green Dream | Green Dream Challenge | EcoRise",
   description:
-    "Recap of EcoRise Green Dream Challenge 2026. Students presented sustainability ideas, earned awards for environmental projects, and celebrated community impact at Benedictine University.",
+    "The Green Dream Challenge gives students the opportunity to identify environmental problems in their community and develop creative solutions of their own.",
 };
 
 export default function GreenDreamChallengeRoutePage() {
@@ -13,7 +13,7 @@ export default function GreenDreamChallengeRoutePage() {
     <>
       <Navbar />
       <main className="bg-white">
-        <GreenDreamChallengePage />
+        <GreenDreamAboutPage />
       </main>
     </>
   );

@@ -5,18 +5,16 @@ type GdcHighlightCell =
   | { type: "empty" };
 
 export const gdcHero = {
-  title: ["GREEN", "DREAM"] as const,
+  title: "Green Dream Challenge",
+  titleAccent: "2026",
   description:
-    "Students presented sustainability ideas, received expert feedback, and earned recognition and cash awards for advocacy and innovation projects that create real community impact.",
-  primaryCtaLabel: "Join Us →",
-  primaryCtaUrl:
-    "https://docs.google.com/forms/d/e/1FAIpQLSc8OhPgsSGQQN43J2D6QwYATrytkOBj8eIn8oLQ_v529_Kqlg/viewform?usp=dialog",
-  learnMoreHref: "#about-gdc",
+    "Students presented environmental solutions, received expert feedback, and competed for funding to bring their ideas to life.",
+  learnMoreHref: "#competition-recap",
   editionBadge: "2026 Edition",
   eventDate: "August 1st, 2026",
   eventLocation: "Benedictine University",
   stats: [
-    { value: "50+", label: "Competitors" },
+    { value: "60+", label: "Competitors" },
     { value: "25", label: "Volunteers" },
     { value: "11", label: "Judges" },
   ] as const,
@@ -32,8 +30,8 @@ export const gdcHeroPhotos = [
   },
   {
     src: sitePhotoUsage.greenDreamChallengeHero[1],
-    alt: "Winning team PURELY holding a $250 prize check and first-place trophy",
-    objectPosition: "center 35%",
+    alt: "Green Dream Challenge students and a judge posing with certificates beside the EcoRise banner",
+    objectPosition: "center 42%",
   },
   {
     src: sitePhotoUsage.greenDreamChallengeHero[2],
@@ -43,16 +41,10 @@ export const gdcHeroPhotos = [
 ] as const;
 
 export const gdcAbout = {
-  eyebrow: "The Competition",
-  titlePrefix: "What is",
-  titleAccent: "Green Dream",
-  titleSuffix: "?",
-  cardHeading: "Welcome to Green Dream!",
-  paragraphs: [
-    "Green Dream Challenge gave students a stage to present environmental projects, from advocacy campaigns to innovation builds, and get real feedback from mentors and judges.",
-    "On August 1st, 2026 at Benedictine University, competitors shared their ideas, celebrated their wins, and took home trophies, medals, and cash awards totaling $750.",
-  ],
-  eventDate: "August 1st, 2026",
+  heading: "Competition Recap",
+  intro:
+    "On August 1, students gathered at Benedictine University to present their sustainability projects, receive feedback from judges, and compete for $750 in cash awards.",
+  eventDate: "August 1, 2026",
   eventLocation: "Benedictine University",
 };
 
@@ -96,35 +88,18 @@ export const gdcProjectPaths = [
 ] as const;
 
 export const gdcContestDay = {
-  title: "2026 Green Dream Challenge",
-  subtitle:
-    "A full day of student sustainability presentations, live Q&A with judges, and a celebration of the Top 5 winners.",
-  venueLine: "Room 321, Goodwin Hall · 5700 College Rd, Lisle, IL",
   cards: [
     {
       id: "presentations",
       icon: "clock" as const,
       title: "Presentations",
-      dateLabel: "August 1st, 2026 · presentations ran morning through afternoon",
-      bullets: [
-        "The lecture hall filled with competitors, mentors, and judges for a full day of presentations",
-        "Students presented solo or in teams of up to 3",
-        "Projects spanned advocacy campaigns and innovation builds",
-        "Each team got a 5-minute presentation, then 5 minutes of Q&A with the judges",
-        "Ideas ranged from community campaigns to hands-on prototypes",
-      ],
+      body: "Students presented individually or in teams of up to three, sharing projects ranging from advocacy campaigns to engineering prototypes. Each team had five minutes to present, followed by five minutes of questions from the judges.",
     },
     {
       id: "awards",
       icon: "award" as const,
       title: "Award Ceremony",
-      dateLabel: "August 1st, 2026 · closing celebration",
-      bullets: [
-        "After the final presentations, judges scored the projects and named the Top 5",
-        "Winners were celebrated with trophies, medals, and cash prizes totaling $750",
-        "Teams gathered for winner photos and a closing moment with the full room",
-        "Students left proud of the environmental projects they’d built and presented",
-      ],
+      body: "Following the presentations, judges recognized the top five projects with trophies, medals, and cash prizes. Students, mentors, and judges gathered to celebrate the competitors and their work.",
     },
   ] as const,
 };
@@ -166,8 +141,8 @@ const [
  * presentation → judges → reaction → presentation → sponsor → presentation → banner → presentation
  */
 export const gdcHighlights = {
-  title: "Green Dream 2026 Highlights",
-  subtitle: "Moments from this year’s competition.",
+  title: "Event Gallery",
+  subtitle: "Presentations, judging, and award celebrations.",
   cells: [
     { type: "photo", src: h01, alt: "Green Dream winners and competitors posing with certificates and prize checks", objectPosition: "center 40%" },
     { type: "photo", src: h02, alt: "Audience seated in the lecture hall during Green Dream presentations", objectPosition: "center 45%" },
@@ -204,12 +179,8 @@ export type GdcWinnerEntry = {
  * Per place send: photo, projectName, teamNames, description.
  */
 export const gdcWinners = {
-  title: "2026 Green Dream Challenge Winners",
-  titleAccent: "Winners",
-  introBefore: "Celebrating the students who presented ",
-  introAccent: "sustainability",
-  introAfter:
-    " ideas on contest day, from advocacy campaigns to innovation builds that earned Top 10 recognition and Rising Star awards.",
+  title: "Competition Winners",
+  intro: "Meet the students and projects recognized for their environmental solutions.",
   firstPlace: {
     place: 1,
     placeLabel: "1st Place",
@@ -360,18 +331,19 @@ export type GdcJudgeEntry = {
 };
 
 /**
- * 2026 judges — split by role (not prelims/finals; Green Dream was one day).
+ * 2026 judges. Badge text is the judging window.
  * Photos optional: UI shows imageSrc when set, otherwise initials via photoGradient.
  */
 export const gdcJudges = {
-  title: "2026 Judges",
+  title: "Meet the Judges",
   subtitle:
-    "Community leaders, industry experts, and standout students who scored Green Dream Challenge 2026 presentations.",
+    "Community professionals and student leaders who evaluated projects and provided feedback to competitors.",
   groups: [
     {
       id: "professionals",
       heading: "Professionals",
-      subtitle: "Professionals who scored presentations with real-world sustainability experience.",
+      subtitle:
+        "Judges with experience in sustainability, technology, policy, and community development.",
       judges: [
         {
           name: "Payton Schield",
@@ -379,7 +351,7 @@ export const gdcJudges = {
           bio: "Payton brings municipal climate policy and community engagement experience from Naperville, with a background in environmental studies and local agricultural management.",
           initials: "PS",
           photoGradient: "from-ecorise-400 to-ecorise-700",
-          badge: "Professional",
+          badge: "Afternoon Window",
           imageSrc: sitePhotoUsage.greenDreamChallengeJudges.paytonSchield,
           imageAlt: "Payton Schield, Sustainability Specialist for the City of Naperville",
         },
@@ -389,7 +361,7 @@ export const gdcJudges = {
           bio: "At International Motors (formerly Navistar), Daliana draws on chemistry, applied statistics, and sustainable procurement to judge projects on feasibility, circularity, and impact.",
           initials: "DV",
           photoGradient: "from-[#c1eb84] to-ecorise-600",
-          badge: "Professional",
+          badge: "Afternoon Window, Final Window",
           imageSrc: sitePhotoUsage.greenDreamChallengeJudges.dalianaVargas,
           imageAlt: "Daliana Vargas, Sustainability Manager at Navistar / International Motors",
         },
@@ -399,7 +371,7 @@ export const gdcJudges = {
           bio: "A Multimodal Ventures co-founder with deep tech, robotics, and exited Health IT experience, Ryan weighs technical design, feasibility, and real-world environmental impact.",
           initials: "RH",
           photoGradient: "from-ecorise-300 to-ecorise-800",
-          badge: "Professional",
+          badge: "Final Window",
           imageSrc: sitePhotoUsage.greenDreamChallengeJudges.ryanHavlick,
           imageAlt: "Ryan Havlick, Co-Founder and Managing Partner at Multimodal Ventures",
         },
@@ -409,7 +381,7 @@ export const gdcJudges = {
           bio: "A DuPage Master Gardener with University of Illinois Extension, Ellen brings hundreds of volunteer hours in sustainable gardening, stewardship, and community greening.",
           initials: "EF",
           photoGradient: "from-[#a0be8b] to-ecorise-700",
-          badge: "Professional",
+          badge: "Morning Window",
           imageSrc: sitePhotoUsage.greenDreamChallengeJudges.ellenFinegan,
           imageAlt: "Ellen Finegan, DuPage Master Gardener",
         },
@@ -419,7 +391,7 @@ export const gdcJudges = {
           bio: "Roselynne is a North Central College student journalist and Accelerate Climate Solutions intern who judges projects on message clarity, educational value, and advocacy potential.",
           initials: "RO",
           photoGradient: "from-ecorise-500 to-ecorise-900",
-          badge: "Professional",
+          badge: "Final Window",
           imageSrc: sitePhotoUsage.greenDreamChallengeJudges.roselynneOrrala,
           imageAlt: "Roselynne Orrala, Environmental Policy and Public Relations Specialist",
         },
@@ -429,7 +401,7 @@ export const gdcJudges = {
           bio: "Owen is a North Central College student-athlete in Environmental Business and Science with experience in ecological restoration, research, and youth mentorship.",
           initials: "OC",
           photoGradient: "from-ecorise-mint to-ecorise-600",
-          badge: "Professional",
+          badge: "Final Window",
           imageSrc: sitePhotoUsage.greenDreamChallengeJudges.owenChristy,
           imageAlt: "Owen Christy, Lead Climate Intern at Accelerate Climate Solutions",
         },
@@ -439,7 +411,7 @@ export const gdcJudges = {
           bio: "An incoming UIUC Agricultural & Consumer Economics student, Jack brings organic farming and climate communications internship experience to judging innovation projects.",
           initials: "JM",
           photoGradient: "from-ecorise-400 to-ecorise-800",
-          badge: "Professional",
+          badge: "Final Window",
           imageSrc: sitePhotoUsage.greenDreamChallengeJudges.jackMa,
           imageAlt: "Jack Ma, Organic Farming Intern at The Conservation Foundation",
         },
@@ -448,7 +420,8 @@ export const gdcJudges = {
     {
       id: "student-leaders",
       heading: "Student Leaders",
-      subtitle: "Student peers and scholars who helped score Green Dream 2026 alongside the panel.",
+      subtitle:
+        "Student leaders who contributed their perspectives and helped evaluate projects alongside the professional panel.",
       judges: [
         {
           name: "Allen Xu",
@@ -456,7 +429,7 @@ export const gdcJudges = {
           bio: "Allen is an incoming Wharton Finance and Computer Science student, HF0 Resident Fellow, and BizBuzz NFP co-founder who judges business viability and scalability.",
           initials: "AX",
           photoGradient: "from-ecorise-300 to-ecorise-700",
-          badge: "Student Leader",
+          badge: "Morning Window, Afternoon Window",
           imageSrc: sitePhotoUsage.greenDreamChallengeJudges.allenXu,
           imageAlt: "Allen Xu, Incoming Student at UPenn and HF0 Resident Fellow",
         },
@@ -466,7 +439,7 @@ export const gdcJudges = {
           bio: "An incoming Yale student and Congressional App Challenge winner, Steven co-developed EcoSense, a recycling app with a garbage classifier camera.",
           initials: "SH",
           photoGradient: "from-ecorise-500 to-ecorise-800",
-          badge: "Student Leader",
+          badge: "Morning Window, Afternoon Window",
           imageSrc: sitePhotoUsage.greenDreamChallengeJudges.stevenHe,
           imageAlt: "Steven He, Incoming Student at Yale and Congressional App Challenge Winner",
         },
@@ -476,7 +449,7 @@ export const gdcJudges = {
           bio: "Alice is an incoming Harvard student and award-winning artist who judges projects on design innovation, aesthetic appeal, and creative campaign presentation.",
           initials: "AH",
           photoGradient: "from-[#a8dc78] to-ecorise-700",
-          badge: "Student Leader",
+          badge: "Morning Window",
           imageSrc: sitePhotoUsage.greenDreamChallengeJudges.aliceHo,
           imageAlt: "Alice Ho, Incoming Student at Harvard and Award-Winning Artist",
         },
@@ -486,7 +459,7 @@ export const gdcJudges = {
           bio: "Idhant is a Pete Conrad Scholar and Naperville Riverwalk Student Commissioner with AI/ML research affiliations, judging technical feasibility and community impact.",
           initials: "IR",
           photoGradient: "from-[#c1eb84] to-ecorise-700",
-          badge: "Student Leader",
+          badge: "Final Window",
           imageSrc: sitePhotoUsage.greenDreamChallengeJudges.idhantRanjan,
           imageAlt: "Idhant Ranjan, Pete Conrad Scholar and Naperville Riverwalk Commissioner",
         },
