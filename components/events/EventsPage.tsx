@@ -17,12 +17,18 @@ function EventCard({ event, delay }: { event: EcoRiseEvent; delay: number }) {
 
   const card = (
     <article className="flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-white shadow-[0_8px_40px_rgba(27,67,50,0.08)] ring-1 ring-slate-100 transition-shadow duration-300 group-hover:shadow-[0_12px_44px_rgba(27,67,50,0.12)]">
-      <div className="relative aspect-[3/2] overflow-hidden">
+      <div
+        className={`relative aspect-[3/2] overflow-hidden ${
+          event.coverImage.frameClassName ?? ""
+        }`}
+      >
         <Image
           src={event.coverImage.src}
           alt={event.coverImage.alt}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className={`${
+            event.coverImage.objectFit === "contain" ? "object-contain" : "object-cover"
+          } transition-transform duration-500 group-hover:scale-[1.03]`}
           style={
             event.coverImage.objectPosition
               ? { objectPosition: event.coverImage.objectPosition }

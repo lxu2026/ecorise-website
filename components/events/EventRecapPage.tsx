@@ -21,8 +21,11 @@ function RecapPhoto({
   return (
     <figure>
       <div
-        className={`relative aspect-[3/2] overflow-hidden rounded-2xl shadow-lg ring-1 ring-slate-200/80 ${
-          photo.objectFit === "contain" ? "bg-[#f4efe6]" : ""
+        className={`relative overflow-hidden rounded-2xl shadow-lg ring-1 ring-slate-200/80 ${
+          photo.aspectClassName ?? "aspect-[3/2]"
+        } ${
+          photo.frameClassName ??
+          (photo.objectFit === "contain" ? "bg-[#f4efe6]" : "")
         }`}
       >
         <Image
@@ -62,7 +65,7 @@ function RecapSection({
 }
 
 export function EventRecapPage({ event }: { event: EcoRiseEvent }) {
-  const gallery = eventGalleryPhotos(event);
+  const gallery = event.additionalImages?.length ? eventGalleryPhotos(event) : [];
   const galleryColumns =
     gallery.length === 1 ? "sm:grid-cols-1" : gallery.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3";
 

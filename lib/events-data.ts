@@ -6,6 +6,8 @@ export type EventPhoto = {
   caption?: string;
   objectPosition?: string;
   objectFit?: "cover" | "contain";
+  frameClassName?: string;
+  aspectClassName?: string;
 };
 
 export type EventLink = {
@@ -297,6 +299,41 @@ export const events: EcoRiseEvent[] = [
       missionShantiPhotos.youthConversation,
       missionShantiPhotos.boothVisitors,
       missionShantiPhotos.boothFlyer,
+    ],
+    attendance: 20,
+  },
+  {
+    slug: "stemshala",
+    title: "STEMshala Talk",
+    date: "Tuesday, July 21, 2026",
+    location: "STEMshala Enrichment Center",
+    category: "Environmental Education",
+    shortDescription:
+      "In the middle of our sustainability camp and before our Green Dream Challenge, EcoRise visited STEM Shala to introduce students to our mission, share the work we had done so far, and encourage them to participate in our upcoming programs.",
+    recap: [
+      "In the middle of our sustainability camp and before our Green Dream Challenge, EcoRise visited STEM Shala to introduce students to our mission, share the work we had done so far, and encourage them to participate in our upcoming programs.",
+    ],
+    coverImage: {
+      src: "/images/events/stemshala/logo.png",
+      alt: "STEMshala Enrichment Center logo",
+      objectFit: "contain",
+      frameClassName: "bg-white",
+    },
+    additionalImages: [
+      {
+        src: "/images/events/stemshala/sustainability-camp-flyer.jpg",
+        alt: "EcoRise Sustainability Camp flyer for weekly sessions from June 13 to July 18 at the 95th Street Library",
+        objectFit: "contain",
+        frameClassName: "bg-white",
+        aspectClassName: "aspect-[3/4]",
+      },
+      {
+        src: "/images/events/stemshala/green-dream-flyer.png",
+        alt: "Green Dream Challenge flyer for August 1, 2026 at Benedictine University",
+        objectFit: "contain",
+        frameClassName: "bg-white",
+        aspectClassName: "aspect-[3/4]",
+      },
     ],
     attendance: 20,
   },
