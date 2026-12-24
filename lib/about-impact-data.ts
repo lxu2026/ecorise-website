@@ -11,19 +11,20 @@ export const studentsTaughtBreakdown = {
     { program: "NVeco Talk", students: "25" },
     { program: "Mission Shanti Passion Project Networking Fair", students: "20" },
     { program: "EcoRise Green Dream Challenge", students: "61" },
+    { program: "STEMshala Talk", students: "20" },
     { program: "EcoRise Sustainability Camp", students: "112" },
   ],
   totalLabel: "Total",
-  total: "293",
+  total: "313",
 } as const;
 
 export const schoolsServedContent = {
   title: "Schools Represented",
   description:
-    "Students from 38 schools across the region have participated in EcoRise programs.",
+    "Students from 39 schools across the region have participated in EcoRise programs.",
   groups: [
     {
-      heading: "6 high schools",
+      heading: "7 high schools",
       schools: [
         "Naperville North",
         "Neuqua Valley",
@@ -31,6 +32,7 @@ export const schoolsServedContent = {
         "Oswego East",
         "Metea Valley",
         "Secaucus",
+        "IMSA",
       ],
     },
     {

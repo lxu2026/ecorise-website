@@ -77,6 +77,11 @@ export const schoolLogosTopRow: SchoolLogo[] = [
     alt: "Secaucus Patriots logo",
     name: "Secaucus Patriots",
   },
+  {
+    src: `${LOGO_BASE}/imsa.png`,
+    alt: "Illinois Mathematics and Science Academy logo",
+    name: "IMSA",
+  },
 ];
 
 export const schoolLogosBottomRow: SchoolLogo[] = [

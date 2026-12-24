@@ -27,6 +27,7 @@ function MarqueeRow({ logos, direction }: MarqueeRowProps) {
         height={80}
         className="max-h-full max-w-full object-contain"
         draggable={false}
+        unoptimized
       />
     </div>
   );
@@ -47,16 +48,16 @@ export function SchoolLogosMarquee() {
   return (
     <section
       aria-label="Partner schools"
-      className="relative overflow-hidden border-b border-slate-100 bg-[#fafaf8] py-10 sm:py-12"
+      className="relative overflow-hidden border-b border-slate-100 bg-white py-10 sm:py-12"
     >
       <div className="relative space-y-4 sm:space-y-5">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#fafaf8] to-transparent sm:w-24"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-24"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#fafaf8] to-transparent sm:w-24"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-24"
         />
 
         <MarqueeRow logos={schoolLogosTopRow} direction="left" />

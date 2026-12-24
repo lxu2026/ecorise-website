@@ -45,7 +45,7 @@ export const navLinks = navItems.flatMap((item) =>
 
 export const heroContent = {
   nonprofitBadge: "501(c)(3) Non-Profit Organization",
-  learnMoreHref: "/about",
+  learnMoreHref: "#mission",
   viewProgramsHref: "/#programs",
 } as const;
 
@@ -142,16 +142,16 @@ export const impactAtAGlanceContent = {
     "EcoRise works with students, schools, and sponsors to provide sustainability education—helping students develop environmental projects.",
   cards: [
     {
-      value: 293,
+      value: 313,
       label: "Students Taught",
       description:
         "Students who took part in camps, workshops, and sustainability experiences.",
     },
     {
-      value: 38,
+      value: 39,
       label: "Schools Represented",
       description:
-        "Students from 38 schools participated in EcoRise programs across the community.",
+        "Students from 39 schools participated in EcoRise programs across the community.",
     },
     {
       value: 5100,

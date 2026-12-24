@@ -5,7 +5,7 @@ import { missionFullText } from "@/lib/programs-showcase-data";
 
 export function Mission() {
   return (
-    <section id="mission" className="bg-slate-50 py-20 lg:py-24">
+    <section id="mission" className="scroll-mt-24 bg-slate-50 py-20 lg:py-24">
       <div className="mx-auto max-w-[90rem] px-6 lg:px-10 xl:px-14">
         <div className="grid items-center gap-10 pb-4 lg:grid-cols-2 lg:gap-14 lg:pb-0 xl:gap-16">
           <AnimateOnScroll className="relative order-2 lg:order-1">
